@@ -8,6 +8,8 @@ Node.js 24와 Python 3.11 이상을 사용한다. `.nvmrc`와 모든 Node 모듈
 nvm use
 npm ci --prefix web-parser
 npm ci --prefix packages/report/capture
+npm ci --prefix packages/verifier
+npm ci --prefix vul-web2
 python3 -m venv .venv
 .venv/bin/python -m pip install -r casper-db/requirements-ci.lock
 .venv/bin/python -m pip install -r packages/report/requirements-ci.lock
@@ -18,7 +20,7 @@ cd ..
 CASPER_DB_PYTHON="$PWD/.venv/bin/python" npm run verify
 ```
 
-`scripts/ci.mjs`는 integration-manifest에 등록된 활성 모듈의 test/tests를 자동 탐색한다. 새 파일을 package.json에 매번 열거하지 않는다. 독립 테스트 디렉터리가 없는 활성 모듈은 manifest의 `ci.suiteAssignments`에서 실제 통합 테스트 파일의 소유 suite를 지정한다. `pentest-db`는 카탈로그 조회·저장 영속성·잘못된 입력 거부, `adapters`는 casper-db·guardrail·pentest-db 연결 경계, `worker`는 별도 프로세스의 큐 실행·기록 재개·취소를 검증한다. 배정한 파일이 사라지거나 활성 모듈의 suite가 비면 CI는 실패하고 `completeSuite=false`를 기록한다. Node skip/todo/cancelled, pytest skip/error는 게이트 실패다. Chromium 실제 실행, curl, Python 의존성을 먼저 확인한다.
+`scripts/ci.mjs`는 integration-manifest에 등록된 활성 모듈의 test/tests를 자동 탐색한다. 새 파일을 package.json에 매번 열거하지 않는다. 독립 테스트 디렉터리가 없는 활성 모듈은 manifest의 `ci.suiteAssignments`에서 실제 통합 테스트 파일의 소유 suite를 지정한다. 현재 배정은 두 개다. `adapters`는 casper-db·guardrail·과거 pentest-db 별칭의 연결 경계를, `worker`는 별도 프로세스의 큐 실행·기록 재개·취소를 검증한다. 교체된 `pentest-db`는 독립 suite를 갖지 않는다. 배정한 파일이 사라지거나 활성 모듈의 suite가 비면 CI는 실패하고 `completeSuite=false`를 기록한다. 반대로 manifest에 등록되지 않은 디렉터리에 `test`/`tests`가 있으면 그 모듈이 통합 게이트에서 조용히 빠지므로 discovery가 실패한다. 저장소 자체의 `scripts/tests`만 `ci-tools` suite로 예외를 둔다. Node skip/todo/cancelled, pytest skip/error는 게이트 실패다. Chromium 실제 실행, curl, Python 의존성을 먼저 확인한다.
 
 `vul-web2`는 독립 fixture 모듈로 등록한다. Node suite는 사이트별 IDOR 검증기의 경계와 정책 및 대시보드 worker의 결과 영속화를 검사한다. `container-smoke`는 두 대학 사이트의 임시 기능 smoke, 별도 Compose의 health check, 지속 DB를 변경하지 않는 배포 검사 및 기존 `guardrail`·`attack-module`을 사용한 제한된 IDOR 조회를 실행한다. 대시보드 이미지는 대학 검증기 소스를 포함하며 대학 사이트는 별도 이미지로 실행한다. 대시보드도 Docker이면 `docker-compose.vul-web2.yml` overlay로 대학 네트워크에 연결한다. 대학 DB와 의존성 캐시는 대시보드 이미지에 포함하지 않는다.
 
