@@ -344,9 +344,12 @@ export async function prepareRelease(config, candidate, phase, { execute: runCom
   const manifest = await exists(manifestPath) ? JSON.parse(await readFile(manifestPath, 'utf8')) : null;
   const webParser = manifest?.modules?.find(item => item.id === 'web-parser' && item.status === 'active');
   if (webParser && webParser.path !== 'web-parser') throw new Error('The active web-parser must use its fixed release directory.');
+  // Every active Playwright consumer is probed: a release missing one of them cannot drive a browser.
+  const verifier = manifest?.modules?.find(item => item.id === 'verifier' && item.status === 'active');
   const needsDependencies = !await exists(join(config.deployRoot, 'prepared', `${candidate.sha}.json`))
     || !await exists(join(release, '.venv/bin/python'))
     || !await exists(join(release, 'packages/report/capture/node_modules/playwright/package.json'))
+    || (verifier && !await exists(join(release, verifier.path, 'node_modules/playwright/package.json')))
     || (webParser && (!await exists(join(release, 'web-parser/node_modules/playwright/package.json'))
       || !await exists(join(release, 'web-parser/node_modules/wapalyzer-core/package.json'))));
   if (needsDependencies) {

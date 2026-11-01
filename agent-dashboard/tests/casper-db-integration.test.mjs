@@ -18,7 +18,7 @@ const report = {
   }],
 };
 
-const python = process.env.CASPER_DB_PYTHON || 'python';
+const python = process.env.CASPER_DB_PYTHON || (process.platform === 'win32' ? 'python' : 'python3');
 const casperSource = fileURLToPath(new URL('../../casper-db/src', import.meta.url));
 const adapterSource = fileURLToPath(new URL('../../packages/adapters/integrations/casper-db.mjs', import.meta.url));
 const pythonEnvironment = { ...process.env, PYTHONPATH: casperSource, PYTHONUTF8: '1', PYTHONIOENCODING: 'utf-8' };

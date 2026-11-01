@@ -19,8 +19,13 @@ const parserRequire = createRequire(new URL('../web-parser/package.json', import
 const { chromium } = parserRequire('playwright');
 const captureRequire = createRequire(new URL('../packages/report/capture/package.json', import.meta.url));
 const capturePlaywright = captureRequire('playwright');
-if (parserRequire('playwright/package.json').version !== captureRequire('playwright/package.json').version) {
-  throw new Error('web-parser and report capture must use the same pinned Playwright version.');
+// Every Playwright consumer shares one installed browser, so a version split would
+// let a suite drive a browser its own API does not match.
+const verifierRequire = createRequire(new URL('../packages/verifier/package.json', import.meta.url));
+const pinned = new Map([['web-parser', parserRequire], ['report capture', captureRequire],
+  ['verifier', verifierRequire]].map(([name, load]) => [name, load('playwright/package.json').version]));
+if (new Set(pinned.values()).size !== 1) {
+  throw new Error(`Playwright consumers must pin one version: ${[...pinned].map(([name, version]) => `${name} ${version}`).join(', ')}`);
 }
 const browserPath = process.env.WEB_PARSER_BROWSER_PATH || process.env.XSS_PARSER_BROWSER_PATH;
 const browser = await chromium.launch({ headless: true, ...(browserPath ? { executablePath: browserPath } : {}) });
