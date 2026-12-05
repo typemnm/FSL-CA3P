@@ -557,12 +557,20 @@ img{max-width:100%;display:block}
 </section>
 
 <style>
-.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin-top:32px}
-.mem{border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;gap:14px;align-items:flex-start}
+.lead{margin-top:32px;display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1.4fr);gap:20px 32px;align-items:center;background:var(--deep);color:var(--on);border-radius:16px;padding:24px 28px}
+.lead .av{width:64px;height:64px;font-size:24px;background:rgba(255,255,255,.1);color:var(--mint)}
+.lead b{display:block;font-size:22px}
+.lead .pos{font-size:15px;color:var(--mint);font-weight:600}
+.lead ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.lead li{border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:4px 12px;font-size:14px}
+.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.mem{border:1px solid var(--line);border-radius:14px;padding:18px 20px;display:flex;gap:14px;align-items:center;min-height:84px}
 .av{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--deep);color:var(--mint)}
 .mem b{display:block;font-size:17px}
 .mem span{font-size:14px;color:var(--mute)}
-.mem.lead{border:2px solid var(--sig)}
+@media(max-width:860px){.lead{grid-template-columns:auto minmax(0,1fr)}.lead ul{grid-column:1/-1}.team{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:360px){.team{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.mem{padding:14px;gap:10px}.mem .av{width:36px;height:36px}}
 .support{margin-top:28px;display:flex;flex-wrap:wrap;gap:10px 28px;color:var(--mute);font-size:15px}
 .support b{color:var(--ink);font-weight:600;margin-right:6px}
 </style>
@@ -570,6 +578,11 @@ img{max-width:100%;display:block}
   <div class="wrap">
     <h2>모듈별 전담과 통합으로 완성한 CASPER 7인 팀</h2>
     <p class="lede">국립창원대학교 컴퓨터공학과 학생들로 구성된 팀입니다.</p>
+    <div class="lead">
+      <div class="av">이</div>
+      <div><b>이준서</b><span class="pos">PM · 아키텍처 설계</span></div>
+      <ul><li>문제 정의와 목표 설정</li><li>아키텍처 설계와 고도화</li><li>테스트베드(가상 웹사이트)</li><li>모듈 통합과 검증</li></ul>
+    </div>
     <div class="team" id="team-list"></div>
     <div class="support">
       <span><b>멘토</b>김수득 (현직 컨설팅 분야)</span>
@@ -626,7 +639,6 @@ img{max-width:100%;display:block}
 <script>
 {
 const team=[
-  ["이준서","PM, 아키텍처 설계, 테스트베드(가상 웹사이트), 모듈 통합",true],
   ["김지균","취약점 DB"],
   ["구나현","취약점 DB"],
   ["황원민","LLM 코디네이터"],
@@ -635,7 +647,7 @@ const team=[
   ["장원지","AI 가드레일"]
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-document.getElementById("team-list").innerHTML=team.map(([n,r,l])=>`<div class="mem${l?" lead":""}"><div class="av">${esc(n[0])}</div><div><b>${esc(n)}</b><span>${esc(r)}</span></div></div>`).join("");
+document.getElementById("team-list").innerHTML=team.map(([n,r])=>`<div class="mem"><div class="av">${esc(n[0])}</div><div><b>${esc(n)}</b><span>${esc(r)}</span></div></div>`).join("");
 
 const gal=document.getElementById("gal");
 const go=d=>{const f=gal.querySelector("figure");if(!f)return;gal.scrollBy({left:d*(f.getBoundingClientRect().width+18),behavior:"smooth"})};
