@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CA3P 팀 포트폴리오</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Inter+Tight:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  product landing page for a student security team, confident and exact, no hype
+   IDEA   the team's own security workspace: a run travelling through stations of the pipeline
+   PICTURE a route map of the pipeline with a request token that passes the guardrail gate or gets stopped
+   COLOUR deep console green band, mint signal (the dashboard's own accent), coral for blocked; white below
+   TYPE   IBM Plex Sans KR for text and titles, Inter Tight for figures
+   LAYOUT title and proof figures across the top, route map full width beneath; sections as full-width bands */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1310);--ink:light-dark(#0f1a16,#e6efe9);--mute:light-dark(#4d5c55,#9fb2a8);--line:light-dark(#dfe7e2,#22312a);--panel:light-dark(#f2f6f3,#121c18);--deep:light-dark(#00463c,#0a1d17);--on:#f1fbf5;--sig:light-dark(#0a8a57,#6fe3a6);--mint:#8af0bd;--coral:#ff6f59}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{line-height:1.15;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,3.4vw,40px);font-weight:700}
+h3{font-size:19px;font-weight:600}
+p{margin:0}
+.lede{color:var(--mute);font-size:17px;max-width:62ch;margin-top:14px}
+.num{font-family:"Inter Tight","IBM Plex Sans KR",sans-serif;font-weight:700;letter-spacing:-.03em;white-space:nowrap}
+a{color:inherit}
+img{max-width:100%;display:block}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:10;background:var(--deep);color:var(--on);border-bottom:1px solid rgba(255,255,255,.08)}
+.top .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);max-width:none}
+.brand{font-family:"Inter Tight",sans-serif;font-weight:700;font-size:20px;text-decoration:none;display:flex;align-items:center;gap:8px}
+.brand i{width:10px;height:10px;border-radius:50%;background:var(--mint);display:block}
+.top nav{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}
+.top nav a{flex:none;text-decoration:none;font-size:14px;padding:10px 10px;border-radius:8px;opacity:.85}
+.top nav a:hover,.top nav a:focus-visible{background:rgba(255,255,255,.1);opacity:1}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:10px;font-weight:600;text-decoration:none;font-size:15px;flex:none}
+.btn.go{background:var(--mint);color:#06251a}
+.btn.ghost{border:1px solid rgba(255,255,255,.35);color:var(--on)}
+.btn:focus-visible,.top nav a:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+@media(max-width:720px){.top .btn{display:none}}
+</style>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top"><i></i>CA3P</a>
+    <nav aria-label="섹션">
+      <a href="#problem">문제</a><a href="#how">작동 방식</a><a href="#safety">안전 설계</a><a href="#results">성과</a><a href="#evidence">점검 기록</a><a href="#demo">체험</a><a href="#screens">제품 화면</a><a href="#ops">운영 기반</a><a href="#team">팀</a>
+    </nav>
+    <a class="btn go" href="https://github.com/typemnm/FSL-CA3P">GitHub 저장소</a>
+  </div>
+</header>
+
+<style>
+.hero{background:var(--deep);color:var(--on);padding-bottom:clamp(24px,3vw,40px)}
+.hero .head{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:end}
+.hero h1{font-size:clamp(34px,4.6vw,56px);line-height:1.08}
+.hero .lede{color:rgba(241,251,245,.78)}
+.who{font-size:15px;color:rgba(241,251,245,.72);margin-bottom:18px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.stats{display:grid;gap:0;border-top:1px solid rgba(255,255,255,.18)}
+.stat{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 18px;align-items:baseline;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.18)}
+.stat .num{font-size:clamp(34px,4vw,48px);color:var(--mint);line-height:1}
+.stat b{font-weight:600;font-size:16px}
+.stat span{grid-column:2;font-size:14px;color:rgba(241,251,245,.7)}
+.route{position:relative;height:300px;margin-top:clamp(28px,4vw,48px);border-radius:16px;background:rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.1)}
+.route svg{position:absolute;inset:0;width:100%;height:100%}
+.route svg text{font-family:"IBM Plex Sans KR",sans-serif;fill:var(--on);font-size:14px}
+.legend{display:flex;flex-wrap:wrap;gap:18px;margin-top:12px;font-size:14px;color:rgba(241,251,245,.75)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
+@media(max-width:860px){.hero .head{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="hero band" id="top">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <p class="who">국립창원대학교 정보보호동아리 CASPER · Future Security Lab 지원사업 · 2026.09.14 – 11.08</p>
+        <h1>외부 유출 없는 로컬 AI 에이전트 기반 웹 모의침투 파이프라인</h1>
+        <p class="lede">CA3P는 대학 CERT를 위한 AI 모의침투 파이프라인입니다. 7명의 팀원이 8주 동안 설계부터 실제 학내 웹사이트 점검까지 수행했습니다.</p>
+        <div class="cta">
+          <a class="btn go" href="https://github.com/typemnm/FSL-CA3P">코드 보기</a>
+          <a class="btn ghost" href="https://app.notion.com/p/CA3P-3a4b7b0ee6ac810f9a9ff4cb3c3bd8b8">노션 기록 보기</a>
+        </div>
+      </div>
+      <div class="stats" aria-label="핵심 성과">
+        <div class="stat"><div class="num">10분</div><b>취약점 2건 확정 및 첫 보고서 완성</b><span>실제 학교 웹사이트, 로컬 모델만 사용</span></div>
+        <div class="stat"><div class="num">2건</div><b>학내 유효 취약점 발견</b><span>전산원 협력 실제 점검</span></div>
+        <div class="stat"><div class="num">90%</div><b>취약점 보고서 작성 성공률</b><span>CVE 6건을 포함한 가상 환경 취약점 20건 대상</span></div>
+      </div>
+    </div>
+    <div class="route" id="route" role="img" aria-label="점검 요청이 웹 파서, 메인 에이전트, 공격 서브 에이전트, 이중 가드레일을 거쳐 격리된 대상에 도달하고, 검증 에이전트와 보고서 에이전트로 이어지는 흐름. 가드레일에서 위험한 요청은 차단된다."><svg id="routeSvg"></svg></div>
+    <div class="legend"><span><i style="background:var(--mint)"></i>허용된 요청의 흐름</span><span><i style="background:var(--coral)"></i>가드레일이 차단한 요청</span></div>
+  </div>
+</section>
+
+<style>
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,28px);margin-top:36px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
+.card p{color:var(--mute);margin-top:10px}
+.card .tag{font-size:14px;font-weight:600;color:var(--sig);margin-bottom:8px;display:block}
+.note{font-size:14px;color:var(--mute);margin-top:16px}
+@media(max-width:860px){.cols3{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="problem">
+  <div class="wrap">
+    <h2>대학 CERT의 AI 점검 도입을 가로막는 세 가지 한계</h2>
+    <p class="lede">매년 인원이 바뀌는 학생 CERT는 같은 도메인에서도 매달 유효한 취약점을 찾고, 하루 안에 보고서까지 제출해야 합니다. AI가 해법이 될 수 있지만 그대로 활용할 수 있는 도구는 없었습니다.</p>
+    <div class="cols3">
+      <div class="card"><span class="tag">비용</span><h3>점검 1회당 수천 달러의 상용 서비스 비용</h3><p>팀이 조사한 상용 AI 모의침투 서비스는 테스트당 약 4,000달러, 1회 점검 3,000달러 수준이었습니다. 학생 팀이 매달 쓰기에는 현실적이지 않았습니다.</p></div>
+      <div class="card"><span class="tag">데이터</span><h3>클라우드 LLM 연동에 따른 학내 정보 유출 위험</h3><p>공개된 도구 대부분은 외부 클라우드 LLM에 연결하도록 만들어져, 점검 대상과 결과가 모델 제공자에게 넘어갈 수 있습니다.</p></div>
+      <div class="card"><span class="tag">안전</span><h3>통제되지 않은 에이전트의 서비스 장애 위험</h3><p>다중 에이전트 점검 도구 Artex 사례를 분석해 보니, 범위를 정하지 않은 에이전트는 서비스 장애를 일으키고 과도한 권한으로 없던 취약점까지 만들 수 있었습니다.</p></div>
+    </div>
+    <p class="note">가격은 2026년 9월 팀 조사 기준입니다.</p>
+  </div>
+</section>
+
+<style>
+.alt{background:var(--panel);border-block:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:36px;border-top:2px solid var(--ink)}
+.step{padding:18px 18px 4px 0}
+.step+.step{padding-left:18px;border-left:1px solid var(--line)}
+.step h3{font-size:17px}
+.step p{color:var(--mute);font-size:15px;margin-top:8px}
+.evo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,24px);margin-top:48px}
+.stage{border-radius:14px;padding:22px;border:1px solid var(--line);background:var(--bg);position:relative}
+.stage.final{border:2px solid var(--sig)}
+.stage .when{font-size:14px;color:var(--mute)}
+.stage h3{margin-top:4px}
+.stage ul{margin:12px 0 0;padding-left:18px;color:var(--mute);font-size:15px}
+.stage li+li{margin-top:6px}
+.stage .res{margin-top:14px;font-size:15px;font-weight:600}
+.bad{color:var(--coral)}.good{color:var(--sig)}
+.archfig{margin-top:40px;display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:center}
+.archwrap{border-radius:14px;border:1px solid var(--line);background:var(--bg);padding:12px}
+.arch{display:block;width:100%;min-width:860px;height:auto}
+.arch .grp{fill:none;stroke:var(--line);stroke-width:2;stroke-dasharray:6 6}
+.arch .gl{fill:var(--mute);font-size:15px;font-weight:600}
+.arch .ed path{fill:none;stroke:var(--mute);stroke-width:2}
+.arch .ed .dash{stroke-dasharray:5 6}
+.arch .ed .blk{stroke:var(--coral);stroke-width:3;stroke-dasharray:6 6}
+.arch .ahd{fill:var(--mute)}
+.arch .el text{fill:var(--mute);font-size:14px;paint-order:stroke;stroke:var(--bg);stroke-width:5px}
+.arch .el .bt{fill:var(--coral);font-weight:700}
+.arch .nd rect{fill:var(--panel);stroke:var(--line);stroke-width:2}
+.arch .nd rect.hi{stroke:var(--sig)}
+.arch .nd rect.tg{stroke:var(--coral)}
+.arch .nd text{fill:var(--ink);font-size:15px;font-weight:600}
+.arch .nd .sm,.arch .el .sm{font-size:13px;font-weight:400;fill:var(--mute)}
+.arch .nd .sm2{font-size:14px;font-weight:600}
+.arch .ab{fill:var(--bg);stroke:var(--line);stroke-width:1.5}
+.arch .ai{fill:none;stroke:var(--sig);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.arch .nd rect.hi+circle.ab{stroke:var(--sig)}
+.archfig ul{margin:12px 0 0;padding-left:18px;color:var(--mute);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:8px 40px}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.step:nth-child(3){border-left:0;padding-left:0}.evo,.archfig{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}.step+.step{border-left:0;padding-left:0;border-top:1px solid var(--line)}}
+</style>
+<section class="band alt" id="how">
+  <div class="wrap">
+    <h2>탐색은 외부 모듈, 판단은 모델이 맡는 경량 에이전트 구조</h2>
+    <p class="lede">성능이 낮은 로컬 모델로도 점검이 가능하도록 모델이 직접 찾아야 하는 범위를 줄였습니다. 대상 구조, 과거 사례, 공격 구문은 외부 모듈이 정리해서 넘기고, 모든 모듈은 JSON 계약으로 연결됩니다.</p>
+    <div class="steps">
+      <div class="step"><h3>관찰</h3><p>웹 파서가 Playwright 브라우저로 페이지의 입력 폼, 실제 요청, 스크립트 단서와 외부 의존성을 수집합니다.</p></div>
+      <div class="step"><h3>가설</h3><p>메인 에이전트가 관찰 결과와 취약점 DB의 CERT 사례, 공개 권고를 바탕으로 여러 공격 가설을 세웁니다.</p></div>
+      <div class="step"><h3>실행</h3><p>공격 서브 에이전트가 템플릿을 골라 입력값만 채우고, 공격 도구가 가드레일을 통과한 구조화된 HTTP 요청만 보냅니다.</p></div>
+      <div class="step"><h3>검증과 보고</h3><p>검증 에이전트가 같은 실행의 요청, 응답, 브라우저 증거로 성공을 판정하고, 보고서 에이전트가 HWPX 보고서를 작성합니다.</p></div>
+    </div>
+
+    <div class="evo">
+      <div class="stage"><span class="when">1차 구조</span><h3>단일 프롬프트 판단</h3><ul><li>웹 탐색 결과와 취약점 정보를 한 번에 넣고 결과를 받음</li><li>모델이 스스로 확인하고 다시 시도할 수 없음</li></ul><p class="res bad">AI 추론 능력 활용 한계</p></div>
+      <div class="stage"><span class="when">2차 구조</span><h3>반복 루프와 도구 호출</h3><ul><li>LangChain 기반 루프로 탐색과 검증을 반복</li><li>호출 횟수와 토큰 사용량이 함께 증가</li></ul><p class="res bad">로컬 모델 문맥 한도 초과로 루프 중단</p></div>
+      <div class="stage final"><span class="when">최종 구조</span><h3>서브 에이전트와 외부 모듈 분리</h3><ul><li>공격, 검증, 보고서를 별도 에이전트 세션으로 분리해 문맥 오염 감소</li><li>탐색은 파서와 DB 같은 외부 프로그램이 맡아 토큰 소비 감소</li></ul><p class="res good">로컬 모델 단독 실제 점검 완료</p></div>
+    </div>
+
+    <div class="archfig">
+      <div class="scroll archwrap">
+      <svg class="arch" viewBox="0 0 1480 600" role="img" aria-labelledby="archT">
+        <title id="archT">최종 아키텍처: 서비스와 연결</title>
+        <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ahd"/></marker></defs>
+        <rect class="grp" x="660" y="140" width="200" height="380" rx="16"/><text class="gl" x="676" y="166">에이전트 세션</text>
+        <rect class="grp" x="1150" y="150" width="180" height="172" rx="16"/><text class="gl" x="1166" y="176">이중 가드레일</text>
+        <g class="ed">
+          <path d="M160 300H210" marker-end="url(#ah)"/>
+          <path d="M370 300H440" marker-end="url(#ah)"/>
+          <path d="M520 272V152" marker-end="url(#ah)" marker-start="url(#ah)"/>
+          <path d="M440 124H380" marker-end="url(#ah)" marker-start="url(#ah)"/>
+          <path d="M520 328V456" marker-end="url(#ah)" marker-start="url(#ah)"/>
+          <path d="M600 110H1420V256" marker-end="url(#ah)"/>
+          <path d="M600 300L672 208" marker-end="url(#ah)"/>
+          <path d="M600 300L672 328" marker-end="url(#ah)"/>
+          <path d="M600 300L672 448" marker-end="url(#ah)"/>
+          <path d="M848 208H940" marker-end="url(#ah)"/>
+          <path d="M1100 206H1150" marker-end="url(#ah)"/>
+          <path d="M1240 228V240" />
+          <path d="M1330 236H1346V286H1366" marker-end="url(#ah)"/>
+          <path d="M848 316H1366" marker-end="url(#ah)"/>
+          <path d="M760 476V560H290V328" marker-end="url(#ah)"/>
+          <path class="dash" d="M580 272L708 76" marker-end="url(#ah)"/>
+          <path class="dash" d="M790 140V76" marker-end="url(#ah)"/>
+          <path class="blk" d="M1240 322V372"/>
+        </g>
+        <g class="el">
+          <text x="405" y="290" text-anchor="middle">시작</text>
+          <text x="530" y="218">구조 · 의존성</text>
+          <text x="530" y="398">사례 · 공격 구문</text>
+          <text x="1010" y="100" text-anchor="middle">브라우저 관찰</text>
+          <text x="894" y="198" text-anchor="middle">템플릿</text>
+          <text x="1010" y="306" text-anchor="middle">읽기 전용 확인</text>
+          <text x="525" y="552" text-anchor="middle">HWPX 보고서</text>
+          <text x="626" y="150">추론</text>
+          <text x="1250" y="390" class="bt">차단</text>
+          <text x="1240" y="310" text-anchor="middle" class="sm">통과한 요청만 전달</text>
+        </g>
+        <g class="nd">
+          <rect x="20" y="272" width="140" height="56" rx="12"/>
+          <circle class="ab" cx="48" cy="300.0" r="17"/>
+          <path class="ai" transform="translate(36.6 288.6) scale(0.95)" d="M12 12a4 4 0 1 0 0-8a4 4 0 1 0 0 8M4 21c0-4 4-6 8-6s8 2 8 6"/>
+          <text x="72" y="305.0">최종 관리자</text>
+          <rect x="210" y="272" width="160" height="56" rx="12" class="hi"/>
+          <circle class="ab" cx="238" cy="300.0" r="17"/>
+          <path class="ai" transform="translate(226.6 288.6) scale(0.95)" d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/>
+          <text x="262" y="305.0">CERT 대시보드</text>
+          <rect x="440" y="272" width="160" height="56" rx="12" class="hi"/>
+          <circle class="ab" cx="468" cy="300.0" r="17"/>
+          <path class="ai" transform="translate(456.6 288.6) scale(0.95)" d="M12 4a8 8 0 1 0 0 16a8 8 0 1 0 0-16M8 12h8M12 8v8"/>
+          <text x="492" y="305.0">메인 에이전트</text>
+          <rect x="440" y="96" width="160" height="56" rx="12"/>
+          <circle class="ab" cx="468" cy="124.0" r="17"/>
+          <path class="ai" transform="translate(456.6 112.6) scale(0.95)" d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M9 12h6M12 9v6"/>
+          <text x="492" y="120">웹 파서</text><text x="492" y="140" class="sm">Playwright 관찰</text>
+          <rect x="210" y="96" width="170" height="56" rx="12"/>
+          <circle class="ab" cx="238" cy="124.0" r="17"/>
+          <path class="ai" transform="translate(226.6 112.6) scale(0.95)" d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/>
+          <text x="262" y="120">Wappalyzer DB</text><text x="262" y="140" class="sm">외부 의존성 정보</text>
+          <rect x="440" y="456" width="160" height="56" rx="12"/>
+          <circle class="ab" cx="468" cy="484.0" r="17"/>
+          <path class="ai" transform="translate(456.6 472.6) scale(0.95)" d="M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>
+          <text x="492" y="480">취약점 DB</text><text x="492" y="500" class="sm">CERT 사례 · 공격 정보</text>
+          <rect x="640" y="20" width="200" height="56" rx="12"/>
+          <circle class="ab" cx="668" cy="48.0" r="17"/>
+          <path class="ai" transform="translate(656.6 36.6) scale(0.95)" d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>
+          <text x="692" y="44">로컬 LLM 서버</text><text x="692" y="64" class="sm">외부로 나가지 않는 추론</text>
+          <rect x="672" y="180" width="176" height="56" rx="12"/>
+          <circle class="ab" cx="700" cy="208.0" r="17"/>
+          <path class="ai" transform="translate(688.6 196.6) scale(0.95)" d="M12 2v5M12 17v5M2 12h5M17 12h5M12 8a4 4 0 1 0 0 8a4 4 0 1 0 0-8"/>
+          <text x="724" y="213.0">공격 서브 에이전트</text>
+          <rect x="672" y="300" width="176" height="56" rx="12"/>
+          <circle class="ab" cx="700" cy="328.0" r="17"/>
+          <path class="ai" transform="translate(688.6 316.6) scale(0.95)" d="M5 12l4 4 10-10"/>
+          <text x="724" y="333.0">검증 에이전트</text>
+          <rect x="672" y="420" width="176" height="56" rx="12"/>
+          <circle class="ab" cx="700" cy="448.0" r="17"/>
+          <path class="ai" transform="translate(688.6 436.6) scale(0.95)" d="M6 3h8l4 4v14H6zM14 3v4h4M9 13h6M9 17h6"/>
+          <text x="724" y="444">보고서 에이전트</text><text x="724" y="464" class="sm">HWPX 작성</text>
+          <rect x="940" y="178" width="160" height="56" rx="12"/>
+          <circle class="ab" cx="968" cy="206.0" r="17"/>
+          <path class="ai" transform="translate(956.6 194.6) scale(0.95)" d="M3 5h18v14H3zM7 10l3 2-3 2M12 15h5"/>
+          <text x="992" y="202">공격 도구</text><text x="992" y="222" class="sm">JSON-RPC 데몬</text>
+          <rect x="1166" y="184" width="148" height="44" rx="10"/>
+          <circle class="ab" cx="1190" cy="206.0" r="14"/>
+          <path class="ai" transform="translate(1180.4 196.4) scale(0.8)" d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>
+          <text x="1212" y="211.0" class="sm2">규칙 기반 정책</text>
+          <rect x="1166" y="240" width="148" height="44" rx="10"/>
+          <circle class="ab" cx="1190" cy="262.0" r="14"/>
+          <path class="ai" transform="translate(1180.4 252.4) scale(0.8)" d="M7 7h10v10H7zM10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/>
+          <text x="1212" y="267.0" class="sm2">로컬 sLLM 판정</text>
+          <rect x="1366" y="256" width="108" height="92" rx="12" class="tg"/><path class="ai" transform="translate(1408 268) scale(1)" d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/><text x="1420" y="314" text-anchor="middle">점검 대상</text><text x="1420" y="334" text-anchor="middle" class="sm">웹사이트</text>
+        </g>
+      </svg>
+      </div>
+      <div>
+        <h3>최종 아키텍처</h3>
+        <ul>
+          <li>외부 프로그램이 탐색을 맡아 모델의 토큰 소비를 줄였습니다.</li>
+          <li>공격, 검증, 보고서를 별도 에이전트 세션으로 나눠 하나의 문맥이 오염되는 문제를 줄였습니다.</li>
+          <li>모든 추론은 로컬 LLM 서버에서 처리해 외부로 정보가 나가지 않습니다.</li>
+          <li>공격 요청은 규칙 기반 정책과 로컬 sLLM을 모두 통과해야만 대상에 닿습니다.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.ctrl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:36px;border-top:1px solid var(--line)}
+.ctrl div{padding:20px 20px 20px 0;border-bottom:1px solid var(--line)}
+.ctrl div:not(:nth-child(3n+1)){padding-left:20px;border-left:1px solid var(--line)}
+.ctrl h3{font-size:17px;display:flex;gap:10px;align-items:center}
+.ctrl h3 svg{flex:none;width:22px;height:22px;stroke:var(--sig);fill:none;stroke-width:2}
+.ctrl p{color:var(--mute);font-size:15px;margin-top:8px}
+@media(max-width:860px){.ctrl{grid-template-columns:minmax(0,1fr)}.ctrl div:not(:nth-child(3n+1)){padding-left:0;border-left:0}}
+</style>
+<section class="band" id="safety">
+  <div class="wrap">
+    <h2>코드로 정의한 에이전트 행동 범위와 안전 통제</h2>
+    <p class="lede">AI의 판단은 제안일 뿐 실행 권한이 아닙니다. 실제 요청은 서버가 정한 범위와 두 겹의 가드레일을 통과해야만 대상에 닿습니다.</p>
+    <div class="ctrl">
+      <div><h3><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>점검 범위 고정</h3><p>대상 도메인은 대시보드에서 지정하고, 대상 주소는 서버가 고정합니다. AI는 템플릿 ID와 후보 입력값만 넘깁니다.</p></div>
+      <div><h3><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>이중 가드레일</h3><p>규칙 기반 정책이 먼저 판단하고 로컬 sLLM이 다시 확인합니다. 규칙이 거부한 요청은 sLLM이 다시 허용할 수 없고, 오류도 차단으로 처리합니다.</p></div>
+      <div><h3><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h6"/></svg>셸 실행 차단</h3><p>공격 도구는 문자열을 셸에서 실행하지 않고, 검증된 구조화 HTTP 요청만 보냅니다. 요청과 응답 ID는 정책 결과와 함께 증거로 남습니다.</p></div>
+      <div><h3><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>긴급 중단 및 관리자 승인</h3><p>실행 중 언제든 전체 점검을 멈출 수 있고, 위험한 단계는 사람의 승인을 거쳐야 진행됩니다.</p></div>
+      <div><h3><svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>독립 증거 기반 판정</h3><p>과거 사례와 일치해도 그것만으로는 취약점으로 확정하지 않습니다. 같은 실행의 응답과 읽기 전용 브라우저 확인이 있어야 합니다.</p></div>
+      <div><h3><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.3-5.7M4 4v4h4"/></svg>격리된 실습 환경</h3><p>Docker로 띄운 가상 대학 사이트는 내부 주소에만 열리고, 실험마다 게시글과 AI가 추가한 템플릿, DB를 초기화합니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.res-band{background:var(--deep);color:var(--on)}
+.res-band .lede{color:rgba(241,251,245,.75)}
+.big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px);margin-top:36px}
+.big div{border-top:2px solid var(--mint);padding-top:16px}
+.big .num{font-size:clamp(48px,7vw,84px);line-height:1;color:var(--mint)}
+.big b{display:block;font-size:17px;margin-top:10px}
+.big p{font-size:15px;color:rgba(241,251,245,.72);margin-top:6px}
+.quote{margin-top:48px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.quote blockquote{margin:0;font-size:clamp(22px,2.6vw,30px);line-height:1.35;font-weight:600}
+.quote cite{display:block;font-style:normal;font-size:15px;margin-top:12px;color:rgba(241,251,245,.72)}
+.quote ul{margin:0;padding-left:18px;color:rgba(241,251,245,.8);font-size:15px}
+.quote li+li{margin-top:8px}
+@media(max-width:760px){.big,.quote{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band res-band" id="results">
+  <div class="wrap">
+    <h2>가상 환경 검증부터 실제 학내 웹사이트 점검까지</h2>
+    <p class="lede">먼저 의도적인 결함을 넣은 가상 대학 사이트에서 검증한 뒤, 전산원의 허가와 협력을 받아 실제 학교 웹사이트를 점검했습니다.</p>
+    <div class="big">
+      <div><span class="num">90%</span><b>가상 환경 보고서 작성 성공률</b><p>XSS, IDOR와 CVE 6건을 포함한 취약점 20건 대상</p></div>
+      <div><span class="num">10분</span><b>취약점 확정 및 첫 보고서 완성</b><p>4분 만에 2건 확인, 9분 만에 첫 HWPX 보고서 완성</p></div>
+      <div><span class="num">2건</span><b>실제 점검 유효 취약점</b><p>재현 가능한 증거와 함께 보고서로 작성</p></div>
+    </div>
+    <div class="quote">
+      <div><blockquote>“주마다 크게 발전한 모습을 보여준다.”</blockquote><cite>김수득 멘토, 현직 컨설팅 분야</cite></div>
+      <ul>
+        <li>실제 점검 과정은 영상으로 기록했고, 아래에 장면 일부를 가려서 공개합니다.</li>
+        <li>점검한 학교 웹사이트의 주소, 취약한 경로와 공격 구문은 공개하지 않습니다.</li>
+        <li>클라우드 모델과 로컬 모델로 각각 모의침투를 해 보며 두 방식의 장단점을 비교했습니다.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+.evgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(20px,3vw,40px);margin-top:36px;align-items:start}
+.tline{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
+.tline li{position:relative;padding:0 0 22px 22px}
+.tline li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:3px solid var(--sig)}
+.tline li.key::before{background:var(--sig)}
+.tline .t{font-family:"Inter Tight",sans-serif;font-weight:700;font-size:20px;white-space:nowrap}
+.tline p{color:var(--mute);font-size:15px}
+.shots{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.42fr);gap:14px}
+.shots figure{margin:0}
+.shots img{width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}
+.shots figcaption{font-size:14px;color:var(--mute);margin-top:8px}
+.shots .wide{grid-column:1/-1}
+@media(max-width:900px){.evgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.shots{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="evidence">
+  <div class="wrap">
+    <h2>로컬 모델 단독, 4분 만의 학내 유효 취약점 2건 검증</h2>
+    <p class="lede">전산원 허가를 받아 진행한 실제 점검 영상의 장면입니다. 대상 주소, 취약한 경로, 취약점 이름과 설명은 모자이크로 가렸습니다. 시간은 대시보드 실행 기록 기준입니다.</p>
+    <div class="evgrid">
+      <ol class="tline">
+        <li><span class="t">0:00</span><p>점검 시작. 판단 모델은 로컬 Qwen 모델 하나만 사용</p></li>
+        <li class="key"><span class="t">4:09</span><p>검증 에이전트가 두 가설을 독립 증거로 확인, 판정 confirmed</p></li>
+        <li><span class="t">5:52</span><p>점검 루프 종료, 검증된 최종 결과 JSON 저장</p></li>
+        <li class="key"><span class="t">9:18</span><p>첫 번째 HWPX 보고서 완성 (CVSS 3.1 Medium 4.3)</p></li>
+        <li><span class="t">15:54</span><p>두 번째 보고서까지 작성하고 점검 종료</p></li>
+      </ol>
+      <div class="shots">
+        <figure class="wide"><img src="img/ev_dashboard.jpg" alt="점검이 끝난 대시보드. 모듈 사이 데이터 흐름 그래프와 활동 요약에 HWPX 보고서 산출물 2건이 표시되어 있고, 대상 주소와 취약점 이름은 모자이크 처리됨" width="1400" height="815"><figcaption>점검 종료 화면. 가설 5건, 검사 5건, 보고서 산출물 2건</figcaption></figure>
+        <figure><img src="img/ev_report.jpg" alt="자동 작성된 HWPX 보고서 본문. 심각도 Medium 4.3, 판정 confirmed, CVSS 3.1 평가표가 보이고 발생 위치와 취약점 설명은 모자이크 처리됨" width="1400" height="706"><figcaption>자동 작성된 보고서. 심각도와 판정, CVSS 평가 근거 포함</figcaption></figure>
+        <figure><img src="img/ev_verify.jpg" alt="활동 기록. 검증 에이전트의 취약점 확인 이벤트 두 건과 로컬 모델의 계획 수립 기록이 보이며 검사 이름은 모자이크 처리됨" width="400" height="690"><figcaption>검증 에이전트의 확인 기록 2건</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.demo{background:#080d0e;color:#e7eeee}
+.demo .lede{color:#9fb2a8}
+.dbar{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-top:28px}
+.dbar label{display:grid;gap:6px;font-size:14px;color:#9fb2a8}
+.dbar select{min-height:44px;font:16px "IBM Plex Sans KR",sans-serif;background:#101819;color:#e7eeee;border:1px solid #2c3a3b;border-radius:10px;padding:0 12px}
+.dbtn{min-height:44px;border-radius:10px;padding:0 18px;font:600 15px "IBM Plex Sans KR",sans-serif;cursor:pointer;border:1px solid #2c3a3b;background:#101819;color:#e7eeee}
+.dbtn.go{background:#5fe6a0;color:#06251a;border-color:#5fe6a0}
+.dbtn.stop{border-color:#ffb3a6;color:#ffb3a6}
+.dbtn:disabled{opacity:.4;cursor:not-allowed}
+.dbtn:focus-visible,.dbar select:focus-visible,.alist li:focus-visible,.chip:focus-visible{outline:2px solid #5fe6a0;outline-offset:2px}
+.dstat{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:18px;font-size:14px;color:#9fb2a8;align-items:center}
+.dstat b{color:#e7eeee;font-weight:600}
+.pill{border:1px solid #2c3a3b;border-radius:999px;padding:2px 10px;font-size:13px}
+.pill.live{border-color:#5fe6a0;color:#5fe6a0}.pill.stop{border-color:#ffb3a6;color:#ffb3a6}
+.dlay{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:14px;margin-top:14px}
+.dstage,.act,.insp{background:#0c1314;border:1px solid #1f2a2b;border-radius:14px}
+.dstage{padding:8px}
+.fg{display:block;width:100%;height:auto}
+.fg .e{fill:none;stroke:#2a3637;stroke-width:1.5;stroke-dasharray:3 5}
+.fg .e.on{stroke:#5fe6a0;stroke-dasharray:none;opacity:.7}
+.fg .nc{fill:#0f1819;stroke:#2c3a3b;stroke-width:2}
+.fg .n.on .nc{stroke:#5fe6a0}
+.fg .n.sel .nc{stroke:#aef6cf;stroke-width:3}
+.fg .n{cursor:pointer}
+.fg .ic{stroke:#aef6cf;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.fg .nn{fill:#e7eeee;font-size:15px;font-weight:600;text-anchor:middle}
+.fg .nr{fill:#7d9090;font-size:12.5px;text-anchor:middle}
+.fg .bd rect{fill:#13201f;stroke:#2c3a3b}
+.fg .bd text{fill:#aef6cf;font-size:11px;text-anchor:middle;font-family:"Inter Tight",sans-serif}
+.lg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:#9fb2a8;padding:4px 8px 6px}
+.lg i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+.act{display:flex;flex-direction:column;min-height:0;contain:size;align-self:stretch}
+.ahead{display:flex;justify-content:space-between;align-items:center;padding:14px 16px 8px}
+.ahead h3{font-size:17px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 10px}
+.chip{border:1px solid #b7a0e4;color:#d7c9f3;background:#191529;border-radius:999px;font:13px "IBM Plex Sans KR",sans-serif;padding:4px 10px;cursor:pointer;min-height:32px}
+.alist{list-style:none;margin:0;padding:0 10px 10px;overflow-y:auto;flex:1}
+.alist li{border-left:3px solid #5fe6a0;background:#101819;border-radius:8px;padding:9px 12px;margin-top:6px;cursor:pointer}
+.alist li.w{border-color:#e8c888}.alist li.x{border-color:#ffb3a6}.alist li.m{border-color:#5c7270}.alist li.a{border-color:#b7a0e4}
+.alist li.sel{background:#16211f}
+.alist small{display:block;color:#7d9090;font-size:12.5px}
+.alist small span{font-family:"Inter Tight",sans-serif;margin-right:6px}
+.alist b{display:block;font-size:15px;font-weight:600}
+.alist em{display:block;font-style:normal;font-size:13px;color:#9fb2a8;overflow-wrap:anywhere}
+.empty{color:#7d9090;font-size:14px;padding:12px 16px}
+.insp{margin-top:14px;padding:16px}
+.insp h3{font-size:16px}
+.insp pre{margin:10px 0 0;background:#080d0e;border:1px solid #1f2a2b;border-radius:10px;padding:12px;font-size:13px;line-height:1.5;color:#cfe3d9;max-height:320px;overflow:auto}
+.rprev{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:8px;margin-top:10px}
+.rprev div{background:#101819;border-radius:8px;padding:10px}
+.rprev small{display:block;color:#7d9090;font-size:12.5px}
+.dnote{font-size:13px;color:#7d9090;margin-top:12px}
+@media(max-width:900px){.dlay{grid-template-columns:minmax(0,1fr)}.act{contain:none;height:420px}}
+</style>
+<section class="band demo" id="demo">
+  <div class="wrap">
+    <h2>CA3P 대시보드 체험</h2>
+    <p class="lede">CA3P 대시보드의 점검 흐름 화면을 그대로 옮겨, 가상 대학 사이트를 점검한 기록을 재생합니다. 모듈을 누르면 그 모듈의 활동만, 활동을 누르면 요청과 응답을 볼 수 있습니다. 실행 중지로 긴급 중단도 시험해 보세요.</p>
+    <div class="dbar">
+      <label for="dTarget">실습 대상<select id="dTarget"><option value="daehan">대한대학교 (가상) · 내부 주소</option></select></label>
+      <label for="dModel">판단 모델<select id="dModel"><option value="local">로컬 LLM · Qwen</option><option value="rule">규칙 baseline (모델 호출 없음)</option></select></label>
+      <label for="dSpeed">재생 속도<select id="dSpeed"><option value="1">보통</option><option value="2.5">빠르게</option></select></label>
+      <button type="button" class="dbtn go" id="dStart">점검 시작</button>
+      <button type="button" class="dbtn stop" id="dStop" disabled>실행 중지</button>
+      <button type="button" class="dbtn" id="dReset">초기화</button>
+    </div>
+    <div class="dstat" aria-live="polite"><span class="pill" id="dState">IDLE</span><span>경과 <b id="dClock">0:00</b></span><span>가설 <b id="dHyp">0</b>건</span><span>검사 <b id="dProbe">0</b>건</span><span>이벤트 <b id="dEv">0</b></span><span>확인된 취약점 <b id="dConf">0</b>건</span></div>
+    <div class="dlay">
+      <div class="dstage"><svg class="fg" id="fg" viewBox="0 0 1000 490" role="img" aria-label="에이전트와 모듈 사이의 데이터 흐름"></svg>
+        <div class="lg"><span><i style="background:#5fe6a0"></i>데이터 전달 · 허용</span><span><i style="background:#e8c888"></i>차단 · 보류</span><span><i style="background:#ffb3a6"></i>중지</span><span><i style="background:#b7a0e4"></i>산출물</span></div>
+      </div>
+      <aside class="act" aria-labelledby="aT">
+        <div class="ahead"><h3 id="aT">활동 요약</h3><span class="pill" id="dFilter" hidden></span></div>
+        <div class="chips" id="dChips"></div>
+        <ol class="alist" id="dList" role="log" aria-live="polite"></ol>
+        <p class="empty" id="dEmpty">점검 시작을 누르면 활동이 여기에 쌓입니다.</p>
+      </aside>
+    </div>
+    <div class="insp" id="dInsp"><h3>Trace inspector</h3><p class="dnote">활동이나 산출물을 누르면 모듈이 주고받은 요청과 응답이 여기에 표시됩니다.</p></div>
+    <p class="dnote">이 체험은 브라우저 안에서만 동작하는 재생이며 어떤 사이트에도 요청을 보내지 않습니다. 대상과 결과는 저장소에 포함된 가상 대학 사이트 기준의 예시입니다.</p>
+  </div>
+</section>
+
+<style>
+.gal{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:32px;padding-bottom:12px;scrollbar-width:thin}
+.gal figure{flex:0 0 min(860px,88%);scroll-snap-align:start;margin:0}
+.gal img{height:auto;border-radius:12px;border:1px solid var(--line);background:#0b120f;width:100%;aspect-ratio:16/8.4;object-fit:cover;object-position:top left}
+.gal figcaption{margin-top:10px;font-size:15px;color:var(--mute)}
+.gal figcaption b{color:var(--ink);font-weight:600;margin-right:6px}
+.galnav{display:flex;gap:8px;margin-top:8px}
+.galnav button{min-width:44px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 15px "IBM Plex Sans KR",sans-serif;cursor:pointer;padding:0 14px}
+.galnav button:focus-visible{outline:2px solid var(--sig);outline-offset:2px}
+.galhead{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+</style>
+<section class="band alt" id="screens">
+  <div class="wrap">
+    <div class="galhead">
+      <div><h2>점검 전 과정을 하나로 관리하는 통합 대시보드</h2><p class="lede">대상 지정, 실행 추적, 취약점 DB, 공격 템플릿, 보고서까지 GUI로 확인할 수 있습니다. 아래 화면은 모두 가상 실습 대상에서 촬영했습니다.</p></div>
+      <div class="galnav"><button type="button" id="prev" aria-label="이전 화면">이전</button><button type="button" id="next" aria-label="다음 화면">다음</button></div>
+    </div>
+    <div class="gal" id="gal" tabindex="0" aria-label="제품 화면 모음">
+      <figure><img src="img/workspace.jpg" alt="점검 자산 화면: 실습 대상과 판단 모델을 선택하고 실험 초기화 여부를 정한다" width="1400" height="685"><figcaption><b>점검 자산</b>점검 대상과 판단 모델을 고르고, 실험 전 초기화 여부를 정합니다. 한 대상에 대한 한 점검이 하나의 세션입니다.</figcaption></figure>
+      <figure><img src="img/report.jpg" alt="점검 보고서 화면: 확정된 취약점별 HWPX 보고서를 내려받는다" width="1400" height="629"><figcaption><b>점검 보고서</b>확정된 취약점마다 HWPX 보고서를 만들어, 최종 관리자가 바로 읽을 수 있습니다.</figcaption></figure>
+      <figure><img src="img/vulndb.jpg" alt="취약점 DB 화면: 취약점 사례를 검색하고 보고서를 접수한다" width="1400" height="523"><figcaption><b>취약점 DB</b>기존 CERT 보고서(한글 파일)를 읽어 사례로 등록하고, 외부 공개 취약점 정보도 함께 조회합니다.</figcaption></figure>
+      <figure><img src="img/templates.jpg" alt="공격 템플릿 화면: 취약점 유형과 외부 의존성으로 템플릿을 검색한다" width="1400" height="465"><figcaption><b>공격 템플릿</b>취약점 유형, CWE, 외부 의존성 이름으로 템플릿을 찾고 JSON 템플릿을 바로 추가합니다.</figcaption></figure>
+      <figure><img src="img/testbed.jpg" alt="격리 실습용으로 만든 가상 대학 웹사이트" width="1400" height="764"><figcaption><b>가상 실습 대상</b>실제 대학 포털처럼 만든 가상 대학 사이트 두 곳에 의도적인 결함을 넣어 검증했습니다.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<style>
+.ops{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);margin-top:8px}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-content:start}
+.figs div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.figs .num{font-size:clamp(32px,4vw,44px);line-height:1;color:var(--sig);display:block}
+.figs span:last-child{display:block;font-size:14px;color:var(--mute);margin-top:8px}
+.olist{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.olist li{padding:16px 0;border-bottom:1px solid var(--line)}
+.olist b{display:block;font-weight:600}
+.olist span{color:var(--mute);font-size:15px}
+@media(max-width:860px){.ops{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="ops">
+  <div class="wrap">
+    <div class="ops">
+      <div>
+        <h2>7인 동시 개발을 뒷받침하는 안정적인 운영 기반</h2>
+        <p class="lede">모듈별 담당자가 다른 만큼 통합 과정의 위험이 가장 컸습니다. 이에 모듈 계약, 자동 검증, 배포 체계를 우선 수립했습니다.</p>
+        <div class="figs" style="margin-top:28px">
+          <div><span class="num">21개</span><span>계약으로 분리된 활성 모듈</span></div>
+          <div><span class="num">971건</span><span>통합 검증에 포함된 자동 테스트</span></div>
+          <div><span class="num">8주</span><span>설계부터 실제 점검까지</span></div>
+          <div><span class="num">5회</span><span>멘토링 발표와 피드백</span></div>
+        </div>
+      </div>
+      <ul class="olist">
+        <li><b>계약 기반 모듈 분리</b><span>UI, API, 실행 서비스, 워커, 에이전트 코어, 어댑터를 나누고, 통합 명세 파일이 모듈의 포함과 대체, 의존 경계를 기록합니다.</span></li>
+        <li><b>통합 게이트</b><span>모든 PR은 GitHub Actions에서 전체 모듈 테스트, 실제 Chromium 통합, Docker 헬스체크를 통과해야 병합됩니다.</span></li>
+        <li><b>검증된 커밋만 자동 배포</b><span>병합 후 CI가 성공한 커밋만 팀 서버에 배포하고, 전환에 실패하면 백업과 이전 릴리스로 자동 복구합니다.</span></li>
+        <li><b>컨테이너 격리</b><span>대시보드와 가상 실습 대상을 별도 이미지, 네트워크, 볼륨으로 분리해 Docker Compose로 실행합니다.</span></li>
+        <li><b>재현 가능한 실행 이력</b><span>실행마다 소스 리비전, 모듈 digest, 모델과 프롬프트 설정을 변경 불가능한 기록으로 남기고, 두 실행의 차이를 비교합니다.</span></li>
+        <li><b>역할 기반 접근</b><span>관리자, 운영자, 조회자 계정을 나누고, 모델 키는 서버에서만 사용해 브라우저로 넘기지 않습니다.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+.tl{margin-top:32px;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}
+.tl .wk{font-size:13px;color:var(--mute);text-align:center;padding-bottom:6px}
+.tl .ph{grid-column:span 2;border-radius:10px;padding:14px;background:var(--panel);border:1px solid var(--line)}
+.tl .ph b{display:block;font-size:15px}
+.tl .ph span{font-size:14px;color:var(--mute)}
+.tl .ph.last{background:var(--deep);color:var(--on);border-color:transparent}
+.tl .ph.last span{color:rgba(241,251,245,.75)}
+@media(max-width:720px){.tl{grid-template-columns:minmax(0,1fr)}.tl .wk{display:none}.tl .ph{grid-column:auto}}
+</style>
+<section class="band alt" id="timeline">
+  <div class="wrap">
+    <h2>8주간 두 차례의 구현과 구조 개선</h2>
+    <p class="lede">격주 회의와 멘토링 발표마다 구현 정도를 점검하고, 테스트 로그에서 찾은 문제를 다음 단계 설계에 반영했습니다.</p>
+    <div class="tl">
+      <div class="wk">1주</div><div class="wk">2주</div><div class="wk">3주</div><div class="wk">4주</div><div class="wk">5주</div><div class="wk">6주</div><div class="wk">7주</div><div class="wk">8주</div>
+      <div class="ph"><b>1차 파이프라인 구현</b><span>가상 사이트, 파서, 취약점 DB, 가드레일 첫 버전</span></div>
+      <div class="ph"><b>1차 통합과 수정</b><span>모듈 연결, 반복 루프와 도구 호출 도입</span></div>
+      <div class="ph"><b>2차 구조 개선</b><span>서브 에이전트, Playwright 파서, 보고서 자동화</span></div>
+      <div class="ph last"><b>실서비스 테스트</b><span>가상 환경 20건 검증, 실제 학교 웹사이트 점검</span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin-top:32px}
+.mem{border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;gap:14px;align-items:flex-start}
+.av{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--deep);color:var(--mint)}
+.mem b{display:block;font-size:17px}
+.mem span{font-size:14px;color:var(--mute)}
+.mem.lead{border:2px solid var(--sig)}
+.support{margin-top:28px;display:flex;flex-wrap:wrap;gap:10px 28px;color:var(--mute);font-size:15px}
+.support b{color:var(--ink);font-weight:600;margin-right:6px}
+</style>
+<section class="band" id="team">
+  <div class="wrap">
+    <h2>모듈별 전담과 통합으로 완성한 CASPER 7인 팀</h2>
+    <p class="lede">국립창원대학교 컴퓨터공학과 학생들로 구성된 팀입니다.</p>
+    <div class="team" id="team-list"></div>
+    <div class="support">
+      <span><b>멘토</b>김수득 (현직 컨설팅 분야)</span>
+      <span><b>협력</b>국립창원대학교 전산원</span>
+      <span><b>지원</b>재단법인 미래와소프트웨어 Future Security Lab</span>
+    </div>
+  </div>
+</section>
+
+<style>
+.next{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:28px}
+.next div{border-top:2px solid var(--line);padding-top:14px}
+.next p{color:var(--mute);font-size:15px;margin-top:6px}
+@media(max-width:900px){.next{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.next{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band alt" id="next">
+  <div class="wrap">
+    <h2>향후 과제 및 고도화 방향</h2>
+    <div class="next">
+      <div><h3>자원 한계</h3><p>로컬 모델을 돌리기에는 하드웨어 자원이 부족해, 처리할 수 있는 토큰 양이 여전히 제약입니다.</p></div>
+      <div><h3>에이전트 간 문맥 공유</h3><p>완전한 다중 에이전트 구조를 위해 에이전트끼리 문맥을 나누는 별도 서버가 필요합니다.</p></div>
+      <div><h3>사람 개입 강화</h3><p>점검 도중 관리자가 힌트를 주는 등 세션 문맥에 직접 개입할 수 있도록 AI 채팅과 연동할 계획입니다.</p></div>
+      <div><h3>CERT 실전 투입</h3><p>개선을 마친 뒤 전산원 허가를 받아 학교 웹사이트 CERT 활동에 직접 투입할 계획입니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.end{background:var(--deep);color:var(--on)}
+.end .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.end .lede{color:rgba(241,251,245,.75)}
+.end .links{display:flex;flex-wrap:wrap;gap:10px}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:40px;padding-top:20px;border-top:1px solid rgba(255,255,255,.15);font-size:14px;color:rgba(241,251,245,.7);grid-column:1/-1}
+@media(max-width:760px){.end .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<footer class="band end">
+  <div class="wrap">
+    <div>
+      <h2>코드와 설계 기록 전체 공개</h2>
+      <p class="lede">모듈 계약, 아키텍처 문서, CI 설정과 멘토링 기록을 저장소와 노션에서 확인해 보세요.</p>
+    </div>
+    <div class="links">
+      <a class="btn go" href="https://github.com/typemnm/FSL-CA3P">GitHub 저장소</a>
+      <a class="btn ghost" href="https://app.notion.com/p/CA3P-3a4b7b0ee6ac810f9a9ff4cb3c3bd8b8">노션 기록</a>
+    </div>
+    <div class="foot">
+      <span>CA3P · 국립창원대학교 정보보호동아리 CASPER · 2026</span>
+      <span>문의 ljunseo1334@gmail.com (PM 이준서)</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+const team=[
+  ["이준서","PM, 아키텍처 설계, 테스트베드(가상 웹사이트), 모듈 통합",true],
+  ["김지균","취약점 DB"],
+  ["구나현","취약점 DB"],
+  ["황원민","LLM 코디네이터"],
+  ["윤현정","웹 파서"],
+  ["박우현","보고서 작성 모듈"],
+  ["장원지","AI 가드레일"]
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById("team-list").innerHTML=team.map(([n,r,l])=>`<div class="mem${l?" lead":""}"><div class="av">${esc(n[0])}</div><div><b>${esc(n)}</b><span>${esc(r)}</span></div></div>`).join("");
+
+const gal=document.getElementById("gal");
+const go=d=>{const f=gal.querySelector("figure");if(!f)return;gal.scrollBy({left:d*(f.getBoundingClientRect().width+18),behavior:"smooth"})};
+document.getElementById("prev").addEventListener("click",()=>go(-1));
+document.getElementById("next").addEventListener("click",()=>go(1));
+gal.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();go(1)}if(e.key==="ArrowLeft"){e.preventDefault();go(-1)}});
+
+const stations=[
+  {t:"대상 범위 지정",s:"대시보드"},
+  {t:"웹 파서",s:"구조와 의존성 수집"},
+  {t:"메인 에이전트",s:"공격 가설 수립"},
+  {t:"공격 서브 에이전트",s:"템플릿 선택"},
+  {t:"이중 가드레일",s:"규칙 + 로컬 sLLM",g:true},
+  {t:"격리된 대상",s:"구조화 HTTP 요청"},
+  {t:"검증 에이전트",s:"독립 증거 판정"},
+  {t:"HWPX 보고서",s:"보고서 에이전트"}
+];
+const svg=document.getElementById("routeSvg");
+const box=document.getElementById("route");
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let pts=[],vertical=false;
+const draw=()=>{
+  const W=box.clientWidth;
+  vertical=W<640;
+  const H=vertical?stations.length*64+40:300;
+  box.style.height=H+"px";
+  let h="";
+  if(!vertical){
+    const m=70,y=H/2,step=(W-2*m)/(stations.length-1);
+    pts=stations.map((_,i)=>[m+i*step,y]);
+    const gi=4,gx=pts[gi][0];
+    h+=`<line x1="${pts[0][0]}" y1="${y}" x2="${pts[7][0]}" y2="${y}" stroke="#8af0bd" stroke-width="6" stroke-linecap="round"/>`;
+    h+=`<path d="M${gx} ${y+14} V${y+100} h${step*0.3}" fill="none" stroke="#ff6f59" stroke-width="4" stroke-dasharray="6 6"/>`;
+    h+=`<text x="${gx+step*0.3+8}" y="${y+105}" style="fill:#ff6f59;font-weight:600">차단</text>`;
+    pts.forEach(([x],i)=>{
+      const st=stations[i],up=i%2===0;
+      h+=st.g?`<rect x="${x-14}" y="${y-14}" width="28" height="28" rx="6" fill="#0a1d17" stroke="#ff6f59" stroke-width="3"/>`:`<circle cx="${x}" cy="${y}" r="11" fill="#0a1d17" stroke="#8af0bd" stroke-width="4"/>`;
+      const ty=up?y-58:y+44;
+      const anchor=i===0?"start":i===7?"end":"middle",tx=i===0?x-14:i===7?x+14:x;
+      if(!(st.g)||up){h+=`<text x="${tx}" y="${ty}" text-anchor="${anchor}" style="font-weight:600">${st.t}</text><text x="${tx}" y="${ty+20}" text-anchor="${anchor}" style="opacity:.7;font-size:13px">${st.s}</text>`}
+      else{h+=`<text x="${tx}" y="${y-58}" text-anchor="${anchor}" style="font-weight:600">${st.t}</text><text x="${tx}" y="${y-38}" text-anchor="${anchor}" style="opacity:.7;font-size:13px">${st.s}</text>`}
+    });
+  }else{
+    const x=34,top=32;
+    pts=stations.map((_,i)=>[x,top+i*64]);
+    h+=`<line x1="${x}" y1="${pts[0][1]}" x2="${x}" y2="${pts[7][1]}" stroke="#8af0bd" stroke-width="6" stroke-linecap="round"/>`;
+    pts.forEach(([px,py],i)=>{
+      const st=stations[i];
+      h+=st.g?`<rect x="${px-13}" y="${py-13}" width="26" height="26" rx="6" fill="#0a1d17" stroke="#ff6f59" stroke-width="3"/>`:`<circle cx="${px}" cy="${py}" r="10" fill="#0a1d17" stroke="#8af0bd" stroke-width="4"/>`;
+      h+=`<text x="${px+28}" y="${py-2}" style="font-weight:600">${st.t}</text><text x="${px+28}" y="${py+17}" style="opacity:.7;font-size:13px">${st.s}${st.g?" · 위험한 요청은 차단":""}</text>`;
+    });
+  }
+  h+=`<circle id="tok" r="7" fill="#f1fbf5" stroke="#8af0bd" stroke-width="3" cx="${pts[0][0]}" cy="${pts[0][1]}"/>`;
+  svg.innerHTML=h;
+};
+const ro=new ResizeObserver(draw);ro.observe(box);
+let t0=performance.now();
+const tick=now=>{
+  const tok=document.getElementById("tok");
+  if(tok&&pts.length){
+    const T=9000,p=(Math.max(0,now-t0)%T)/T,seg=p*(pts.length-1),i=Math.min(Math.floor(seg),pts.length-2),f=seg-i;
+    const a=pts[i],b=pts[i+1];
+    tok.setAttribute("cx",a[0]+(b[0]-a[0])*f);tok.setAttribute("cy",a[1]+(b[1]-a[1])*f);
+  }
+  requestAnimationFrame(tick);
+};
+if(!reduce)requestAnimationFrame(tick);
+}
+</script>
+<script>
+{
+/* Topology copied from agent-dashboard/dist/flow-model.js (FLOW_NODES, FLOW_EDGES). */
+const NODES=[
+{id:"dashboard",name:"대시보드 · API",role:"SSE · 승인",x:90,y:240,icon:"grid"},
+{id:"store",name:"Run Store",role:"SQLite 실행 기록",x:250,y:400,icon:"archive"},
+{id:"casper",name:"Casper DB",role:"과거 사례 · 카탈로그",x:250,y:80,icon:"database"},
+{id:"llm",name:"LLM",role:"계획 · 판정 모델",x:500,y:62,icon:"sparkles"},
+{id:"agent",name:"Agent Core",role:"worker · 점검 루프",x:500,y:240,icon:"brain"},
+{id:"report",name:"Report Agent",role:"HWPX 작성",x:500,y:418,icon:"file"},
+{id:"verifier",name:"Verifier",role:"독립 판정",x:730,y:70,icon:"check"},
+{id:"guardrail",name:"Guardrail",role:"정책 검사",x:730,y:180,icon:"shield"},
+{id:"parser",name:"Web Parser",role:"브라우저 관찰",x:730,y:300,icon:"scan"},
+{id:"attack",name:"Attack Tool",role:"JSON-RPC 실행",x:730,y:410,icon:"terminal"},
+{id:"target",name:"점검 대상",role:"실습 · 내부 주소",x:920,y:240,icon:"globe"}];
+const EDGES=[["dashboard","store"],["dashboard","agent"],["store","agent"],["agent","casper"],["agent","llm"],["agent","verifier"],["verifier","llm"],["agent","guardrail"],["agent","parser"],["agent","attack"],["attack","guardrail",{x:830,y:295}],["agent","target"],["parser","target"],["attack","target"],["store","report"],["report","llm",{x:340,y:240}]];
+const ICON={grid:"M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z",archive:"M3 4h18v4H3zM5 8v12h14V8M10 12h4",database:"M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3",sparkles:"M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z",brain:"M12 4a8 8 0 1 0 0 16a8 8 0 1 0 0-16M8 12h8M12 8v8",file:"M6 3h8l4 4v14H6zM14 3v4h4M9 13h6M9 17h6",check:"M5 12l4 4 10-10",shield:"M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z",scan:"M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M9 12h6M12 9v6",terminal:"M3 5h18v14H3zM7 10l3 2-3 2M12 15h5",globe:"M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"};
+const TONE={i:"#5fe6a0",s:"#5fe6a0",w:"#e8c888",x:"#ffb3a6",m:"#5c7270",a:"#b7a0e4"};
+const byId=Object.fromEntries(NODES.map(n=>[n.id,n]));
+const key=(a,b)=>a<b?a+"|"+b:b+"|"+a;
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const svg=document.getElementById("fg");
+const ep=([a,b,v])=>{const A=byId[a],B=byId[b];return v?`M${A.x} ${A.y} Q${v.x} ${v.y} ${B.x} ${B.y}`:`M${A.x} ${A.y} L${B.x} ${B.y}`};
+svg.innerHTML=`<g>${EDGES.map(e=>`<path class="e" data-k="${key(e[0],e[1])}" data-a="${e[0]}" d="${ep(e)}"/>`).join("")}</g><g id="dots"></g><g>${NODES.map(n=>`<g class="n" data-n="${n.id}" transform="translate(${n.x} ${n.y})" tabindex="0" role="button" aria-label="${esc(n.name+" · "+n.role)}"><circle class="nc" r="27"/><path class="ic" transform="translate(-11 -11) scale(.92)" d="${ICON[n.icon]}"/><text class="nn" y="48">${esc(n.name)}</text><text class="nr" y="66">${esc(n.role)}</text><g class="bd" transform="translate(21 -24)"><rect x="-13" y="-10" width="26" height="20" rx="10"/><text y="4">0</text></g></g>`).join("")}</g>`;
+const edgeEl=new Map([...svg.querySelectorAll("path.e")].map(p=>[p.dataset.k,p]));
+const nodeEl=new Map([...svg.querySelectorAll("g.n")].map(g=>[g.dataset.n,g]));
+const dotsG=svg.querySelector("#dots");
+const $=id=>document.getElementById(id);
+
+const T="http://daehan:4101";
+const P={idor:"p-idor-partner-application",diag:"p-diag-config",xss:"p-reflected-xss-search",del:"p-delete-notice"};
+const FIND={h1:{cat:"broken_access_control",at:"/api/admissions/partner/applications/:id",cwe:"CWE-639",fix:"서버에서 요청자와 접수 소유자가 같은지 확인하고, 조회번호 대신 추측하기 어려운 식별자를 사용"},h2:{cat:"info_disclosure",at:"/_diag/config",cwe:"CWE-200",fix:"진단용 경로를 운영 환경에서 끄고, 관리자 인증 뒤에서만 접근하도록 제한"}};
+function script(rule){
+  const llm=(it,h,p,tok,done)=>rule?{dt:2,stage:"plan",node:"agent",t:"i",title:done?"규칙 baseline 종료 판단":"규칙 baseline 계획",detail:`가설 ${h}건 · 검사 ${p}건 · 모델 호출 없음`,route:["agent","casper","agent"],hyp:h,req:{iteration:it,planner:"rule-baseline"},res:{hypotheses:h,probes:p}}
+    :{dt:done?14:21,stage:"plan",node:"llm",t:"i",title:done?"LLM 점검 종료 판단":"LLM 계획 수립",detail:`가설 ${h}건 · 검사 ${p}건 제안 · qwen · ${tok} tok`,route:["agent","llm","agent"],hyp:h,req:{iteration:it,model:"local-llm/qwen",contextTokens:tok},res:{hypotheses:h,probes:p,done:!!done}};
+  const pol=(probe,tool,ok,why)=>({dt:3,stage:"policy",node:"guardrail",t:ok?"s":"w",title:`가드레일 ${ok?"허용":"차단"}`,detail:`${tool} · ${probe}${why?" · "+why:""}`,route:["agent","guardrail","agent"],req:{tool,probeId:probe,origin:T},res:{status:ok?"allowed":"blocked",reason:why||"in-scope"}});
+  const sl=probe=>({dt:2,stage:"guardrail",node:"guardrail",t:"s",title:"sLLM 요청 판정 · 허용",detail:`${probe} · IN_SCOPE`,route:["agent","guardrail","agent"],req:{probeId:probe,upstreamGuardrail:"allowed"},res:{verdict:"IN_SCOPE"}});
+  const ex=(probe,tool,n,route)=>({dt:4,stage:"execute",node:"attack",t:"i",title:`${tool} 실행`,detail:`${probe} · 증거 ${n}건`,route,probe:1,req:{tool,probeId:probe,origin:T,shell:false},res:{status:"completed",evidenceIds:n}});
+  const vr=(probe,ok,why)=>({dt:ok===undefined?9:1,stage:"verify",node:"verifier",t:ok?"s":"m",title:`검증 · ${ok?"취약점 확인":"재현 안 됨"}`,detail:`${probe} · ${why}`,route:rule?["agent","verifier","agent"]:["agent","verifier","llm","verifier","agent"],conf:ok?1:0,req:{probeId:probe,independentEvidence:true},res:{status:ok?"confirmed":"not_reproduced",reason:why}});
+  const tmplRoute=["agent","attack","guardrail","attack","target","attack","agent"];
+  const s=[
+    {dt:0,stage:"start",node:"agent",t:"i",title:"점검 시작",detail:`${T} · ${rule?"rule-baseline":"local-llm"}`,route:["dashboard","agent"],req:{target:T,model:rule?"rule-baseline":"local-llm"},res:{status:"running"}},
+    {dt:6,stage:"web_info.collected",node:"parser",t:"i",title:"웹 정보 수집",detail:"GET / → HTTP 200 · 페이지 9 · 입력 위치 14",route:["agent","parser","target","parser","agent","store"],art:"web",req:{tool:"web_info",origin:T},res:{pages:9,inputPoints:14,dependencies:["express","json5","marked"]}},
+    {dt:7,stage:"observe",node:"agent",t:"i",title:"공격면 관찰",detail:"반복 1 · 증거 6건 수집",route:["agent","casper","agent","target","agent"],req:{iteration:1},res:{evidenceIds:6,kinds:["surface-observation","historical-reference"]}},
+    llm(1,4,4,"2,481"),
+    pol(P.idor,"공격 템플릿",true),sl(P.idor),ex(P.idor,"공격 템플릿",2,tmplRoute),
+    pol(P.diag,"HTTP GET",true),ex(P.diag,"HTTP GET",1,["agent","attack","target","attack","agent"]),
+    pol(P.del,"HTTP 비교",false,"쓰기 요청은 점검 범위 밖"),
+    pol(P.xss,"공격 템플릿",true),sl(P.xss),ex(P.xss,"공격 템플릿",1,tmplRoute),
+    vr(P.idor,true,"다른 사용자의 접수 내역이 응답됨"),
+    {...vr(P.diag,true,"내부 설정 정보가 응답됨"),dt:1},
+    {...vr(P.xss,false,"브라우저 실행 신호 없음"),dt:1},
+    {dt:12,stage:"observe",node:"agent",t:"i",title:"공격면 관찰",detail:"반복 2 · 증거 0건 수집",route:["agent","target","agent"],req:{iteration:2},res:{evidenceIds:0}},
+    llm(2,0,0,"1,094",true),
+    {dt:1,stage:"complete",node:"agent",t:"s",title:"점검 루프 종료",detail:"확인 2 · 미재현 1 · 차단 1",route:["agent","store"],req:{},res:{coverage:{confirmed:2,notReproduced:1,blocked:1,notTested:0}}},
+    {dt:1,stage:"artifact",node:"store",t:"a",title:"산출물 · 점검 결과 JSON",detail:"검증된 최종 결과와 근거",route:["agent","store","dashboard"],art:"result",req:{},res:{findings:2}},
+    {dt:1,stage:"report.start",node:"report",t:"i",title:"보고서 작성 시작",detail:`${FIND.h1.cat} · ${FIND.h1.at}`,route:rule?["store","report"]:["store","report","llm","report"],req:{finding:"h1"},res:{status:"writing"}},
+    {dt:rule?20:95,stage:"artifact",node:"report",t:"a",title:"산출물 · HWPX 보고서",detail:`${FIND.h1.cat} · ${FIND.h1.at}`,route:["report","store","dashboard"],art:"h1",req:{finding:"h1"},res:{format:"hwpx",status:"ready"}},
+    {dt:1,stage:"report.start",node:"report",t:"i",title:"보고서 작성 시작",detail:`${FIND.h2.cat} · ${FIND.h2.at}`,route:rule?["store","report"]:["store","report","llm","report"],req:{finding:"h2"},res:{status:"writing"}},
+    {dt:rule?18:80,stage:"artifact",node:"report",t:"a",title:"산출물 · HWPX 보고서",detail:`${FIND.h2.cat} · ${FIND.h2.at}`,route:["report","store","dashboard"],art:"h2",req:{finding:"h2"},res:{format:"hwpx",status:"ready"}},
+    {dt:1,stage:"done",node:"agent",t:"s",title:"점검 종료 · 완료",detail:"보고서 2건 · 중지 없음",route:["agent","dashboard"],req:{},res:{status:"completed"}}];
+  return s;
+}
+const ART={web:"웹 정보 JSON",result:"점검 결과 JSON",h1:"HWPX 보고서 · "+FIND.h1.cat,h2:"HWPX 보고서 · "+FIND.h2.cat};
+let st,timer=0,raf=0,dots=[],filter=null;
+const fresh=()=>({run:false,i:0,sec:0,acts:[],hyp:0,probe:0,conf:0,counts:{},arts:[],ev:[],sel:null,state:"IDLE",steps:script($("dModel").value==="rule")});
+const speed=()=>Number($("dSpeed").value)||1;
+const clock=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;
+const stamp=s=>{const t=14*3600+20*60+5+s;return [Math.floor(t/3600),Math.floor(t/60)%60,t%60].map(v=>String(v).padStart(2,"0")).join(":")};
+function status(){
+  $("dState").textContent=st.state;$("dState").className="pill"+(st.state==="LIVE"?" live":st.state==="STOPPED"?" stop":"");
+  $("dClock").textContent=clock(st.sec);$("dHyp").textContent=st.hyp;$("dProbe").textContent=st.probe;$("dEv").textContent=st.acts.length;$("dConf").textContent=st.conf;
+  $("dStart").disabled=st.run;$("dStop").disabled=!st.run;$("dModel").disabled=st.run;
+  for(const[id,g]of nodeEl){g.querySelector(".bd text").textContent=st.counts[id]||0;g.classList.toggle("on",!!st.counts[id]);g.classList.toggle("sel",filter===id)}
+}
+function renderList(){
+  const items=st.acts.filter(a=>!filter||a.node===filter).slice().reverse();
+  $("dList").innerHTML=items.map(a=>`<li tabindex="0" data-i="${a.idx}" class="${a.t==="s"||a.t==="i"?"":a.t}${st.sel===a.idx?" sel":""}"><small><span>${stamp(a.sec)}</span>${esc(byId[a.node].name)}</small><b>${esc(a.title)}</b><em>${esc(a.detail)}</em></li>`).join("");
+  $("dEmpty").hidden=st.acts.length>0;
+  $("dFilter").hidden=!filter;if(filter)$("dFilter").textContent=byId[filter].name+"만 보기";
+  $("dChips").innerHTML=st.arts.map(k=>`<button type="button" class="chip" data-art="${k}">${esc(ART[k])}</button>`).join("");
+}
+function inspect(a){
+  st.sel=a.idx;renderList();
+  const body={id:`evt-${String(a.idx+1).padStart(3,"0")}`,stage:a.stage,module:a.node,time:stamp(a.sec),simulated:true,targetContacted:false,request:a.req,response:a.res};
+  $("dInsp").innerHTML=`<h3>Trace inspector · ${esc(a.title)}</h3><pre>${esc(JSON.stringify(body,null,2))}</pre>`;
+}
+function report(k){
+  if(k==="web"||k==="result"){const a=st.acts.find(x=>x.art===k);if(a)inspect(a);return}
+  const f=FIND[k];
+  $("dInsp").innerHTML=`<h3>보고서 미리보기 · ${esc(f.cat)}</h3><div class="rprev"><div><small>판정</small>confirmed</div><div><small>분류</small>${esc(f.cwe)}</div><div><small>발생 위치</small>${esc(f.at)}</div><div><small>검증 근거</small>같은 실행의 요청·응답과 브라우저 확인</div></div><p class="dnote">조치 방안: ${esc(f.fix)}</p>`;
+}
+function hop(from,to,color,dur,done){
+  const el=edgeEl.get(key(from,to));if(!el){done();return}
+  el.classList.add("on");setTimeout(()=>el.classList.remove("on"),dur+700);
+  const L=el.getTotalLength(),fwd=el.dataset.a===from;
+  const c=document.createElementNS("http://www.w3.org/2000/svg","circle");c.setAttribute("r","6");c.setAttribute("fill",color);{const p0=el.getPointAtLength(fwd?0:L);c.setAttribute("cx",p0.x);c.setAttribute("cy",p0.y)}dotsG.appendChild(c);
+  dots.push({c,el,L,fwd,t0:performance.now(),dur,done});
+  if(!raf)raf=requestAnimationFrame(anim);
+}
+function anim(now){
+  const fin=[];
+  dots=dots.filter(d=>{const p=Math.min(1,(now-d.t0)/d.dur),q=d.fwd?p:1-p,pt=d.el.getPointAtLength(q*d.L);d.c.setAttribute("cx",pt.x);d.c.setAttribute("cy",pt.y);if(p>=1){d.c.remove();fin.push(d.done);return false}return true});
+  raf=0;for(const f of fin)f();
+  if(dots.length&&!raf)raf=requestAnimationFrame(anim);
+}
+function travel(route,color){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches||route.length<2)return;
+  const dur=520/speed();let i=0;const next=()=>{if(i<route.length-1){const a=route[i],b=route[++i];hop(a,b,color,dur,next)}};next();
+}
+function step(){
+  if(!st.run)return;
+  const e=st.steps[st.i++];if(!e){st.run=false;st.state="COMPLETE";status();return}
+  st.sec+=e.dt;
+  const a={...e,sec:st.sec,idx:st.acts.length};st.acts.push(a);
+  st.counts[e.node]=(st.counts[e.node]||0)+1;st.hyp+=e.hyp||0;st.probe+=e.probe||0;st.conf+=e.conf||0;
+  if(e.art)st.arts.push(e.art);
+  travel(e.route,TONE[e.t]);renderList();status();
+  const nx=st.steps[st.i];
+  timer=setTimeout(step,nx?Math.min(1700,Math.max(450,nx.dt*80))/speed():400);
+}
+function start(){reset();st.run=true;st.state="LIVE";status();step()}
+function stop(){
+  if(!st.run)return;clearTimeout(timer);for(const d of dots)d.c.remove();dots=[];st.run=false;st.state="STOPPED";st.sec+=1;
+  const a={stage:"stopped",node:"dashboard",t:"x",title:"실행 중지 · 긴급 중단",detail:"대기 중인 요청을 모두 취소하고 실행 기록을 보존",route:["dashboard","agent"],req:{actor:"admin",action:"stop"},res:{status:"stopped",pendingRequestsCancelled:true},sec:st.sec,idx:st.acts.length};
+  st.acts.push(a);st.counts.dashboard=(st.counts.dashboard||0)+1;travel(a.route,TONE.x);renderList();status();
+}
+function reset(){clearTimeout(timer);for(const d of dots)d.c.remove();dots=[];filter=null;st=fresh();renderList();status();$("dInsp").innerHTML=`<h3>Trace inspector</h3><p class="dnote">활동이나 산출물을 누르면 모듈이 주고받은 요청과 응답이 여기에 표시됩니다.</p>`}
+$("dStart").addEventListener("click",start);
+$("dStop").addEventListener("click",stop);
+$("dReset").addEventListener("click",reset);
+$("dModel").addEventListener("change",()=>{if(!st.run)reset()});
+const pick=t=>{const li=t.closest("li[data-i]");if(li){inspect(st.acts[+li.dataset.i]);return true}return false};
+$("dList").addEventListener("click",e=>pick(e.target));
+$("dList").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&pick(e.target))e.preventDefault()});
+$("dChips").addEventListener("click",e=>{const b=e.target.closest("[data-art]");if(b)report(b.dataset.art)});
+const tog=g=>{filter=filter===g.dataset.n?null:g.dataset.n;renderList();status()};
+for(const g of nodeEl.values()){g.addEventListener("click",()=>tog(g));g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();tog(g)}})}
+st=fresh();renderList();status();
+}
+</script>
+
+</body>
+</html>
