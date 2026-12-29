@@ -229,7 +229,10 @@ def prepare_catalog_database(
         if version == 0 and empty:
             initialize_database(database)
         elif version != SCHEMA_VERSION:
-            raise ValueError("explicit Case migration is required before catalog import")
+            raise ValueError(
+                f"explicit Case migration is required before catalog import: {database} "
+                f"is schema {version}, this build needs {SCHEMA_VERSION}"
+            )
     else:
         initialize_database(database)
     if catalog is not None:

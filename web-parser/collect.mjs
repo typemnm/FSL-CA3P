@@ -19,12 +19,14 @@ export const MAX_SNAPSHOT_TEXT = 10_000_000; // all meta/structure strings of on
 const MAX_JS_VALUE_LENGTH = 1000;
 const WAIT_UNTIL = new Set(['load', 'networkidle']);
 const MAX_TIMER_MS = 2 ** 31 - 1;
-// Budget split: navigation gets 50%, core extraction ends by 70%, JS globals by 80%, DOM probes by 90%,
-// the rest is for headers.
+// Budget split: navigation gets 50%, core extraction ends by 70%, the core response metadata by 80%,
+// then the fingerprint-only reads spend what is left: JS globals by 90%, DOM probes by 100%. Core data is
+// read before the optional probes so a probe that burns its whole slice costs only its own stage.
 const NAV_SHARE = 0.5;
 const EXTRACT_SHARE = 0.7;
-const JS_SHARE = 0.8;
-const PROBE_SHARE = 0.9;
+const HEADERS_SHARE = 0.8;
+const JS_SHARE = 0.9;
+const PROBE_SHARE = 1;
 const MAX_EXTRACT_ATTEMPTS = 10;
 const WORLD_NAME = 'web-parser';
 const HTML_TYPE = /^(text\/html|application\/xhtml\+xml)$/i;
@@ -248,12 +250,22 @@ export async function collect(url, opts) {
     info.navigation.status = final.status();
     info.navigation.contentType = final.headers()['content-type'] ?? null;
 
+    try {
+      [info.navigation.redirectChain, info.headers, info.navigation.securityDetails] = await bounded(
+        Promise.all([documentChain(chainDocs), final.headersArray(), final.securityDetails().then((d) => (d && Object.keys(d).length ? d : null))]),
+        left(HEADERS_SHARE),
+      );
+    } catch (err) {
+      fail('headers', err);
+    }
+
     if (isHtml) {
       info.meta = snap.meta;
       info.html = snap.html;
       info.structure = snap.structure;
       if (snap.truncated) info.truncated = true;
-      // Fingerprint-only reads run after the core snapshot, on their own budget, against the same document.
+      // Fingerprint-only reads run after the core snapshot and its response metadata, on their own budget,
+      // against the same document.
       if (probes) {
         // Each stage has its own slice; JS globals (the cheap read that carries most versions) go first.
         const read = async (stage, fn, args, share, isolated, what) => {
@@ -270,14 +282,6 @@ export async function collect(url, opts) {
       }
     }
 
-    try {
-      [info.navigation.redirectChain, info.headers, info.navigation.securityDetails] = await bounded(
-        Promise.all([documentChain(chainDocs), final.headersArray(), final.securityDetails().then((d) => (d && Object.keys(d).length ? d : null))]),
-        left(1),
-      );
-    } catch (err) {
-      fail('headers', err);
-    }
     // The extracted document's body as received when it is non-HTML text (robots.txt, sitemaps, JSON, ...), typed like
     // isHtml by its own contentType. A document never committed (download, failed redirect) has no body to read.
     if (paired && !isHtml && TEXT_TYPE.test(snap.contentType)) {

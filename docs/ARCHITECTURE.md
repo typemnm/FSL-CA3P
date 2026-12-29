@@ -44,6 +44,10 @@ flowchart LR
 
 `pentest-db`는 교체된 모듈이며 독립 카탈로그·DB·수명주기를 갖지 않는다. `casper-db`의 한 SQLite 파일이 CERT 사례, 공개 권고, 공격 정보·payload·검증 규칙 및 미래 템플릿 계약을 관리한다. 새 Agent 호출은 `casper-db`를 사용한다. 실행 registry는 `run-store`, 기존 파일 아티팩트는 `run-evidence` 어댑터가 보존한다. 예전 이름은 이력 읽기와 호환 별칭에만 남는다. 공격 툴은 통합 DB의 패턴 revision·검증 규칙·executor 계약을 소비한다.
 
+## sLLM 가드레일
+
+`guardrail-sllm`은 `guardrail`과 별개의 policy 계층 모듈이다. 수신 payload를 로컬 sLLM으로 다시 판정해 `IN_SCOPE`만 실행을 허용하고, 모델 호출 전 결정론적 scope 검사와 모델 출력 뒤 evidence 대조를 각각 수행한다. 어느 단계의 오류도 `ERROR` 차단으로 fail-closed한다. `testContext.upstreamGuardrail`로 받은 기존 `guardrail`의 `DENY`는 되돌릴 수 없다. 외부 사이트 probe는 `src/external-packet.js`의 `external-read-only` 계약을 통해 `apps/application`의 범용 런타임에서 이 판정을 거치고, 판정 근거는 실행 보고서의 `sllm`에 남는다. 통합 게이트는 Ollama 없이 동작하는 단위·모의 연동 suite만 실행하며, 실제 모델 매트릭스는 `guardrail-sllm/integration/`에서 수동으로 실행한다. 모듈 계약은 [guardrail-sllm README](../guardrail-sllm/README.md)에 있다.
+
 ## 공격 도구 통신
 
 일반 평가의 에이전트는 고정 DB snapshot의 카탈로그를 참고해 도구 입력을 제안한다. application의 bridge가 취약점별 client와 daemon 포트를 선택하고, `attack-tool`은 서버에 고정한 principal·대상 범위로 가드레일을 통과한 요청을 실행한다. 요청/응답 ID와 정책 결과를 실행 증거에 연결한다. DB의 초안 템플릿이나 AI가 전달한 policy context는 실행 권한을 부여하지 않는다. 기존 고정 카나리 경로와 `attack-module` 실행기는 호환성을 유지한다. 구현 범위·통신 계약·검증 순서는 [attack-tool 계획](ATTACK_TOOL_PLAN.md)을 따른다.

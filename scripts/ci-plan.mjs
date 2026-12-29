@@ -15,6 +15,38 @@ export async function testFiles(directory) {
   return found;
 }
 
+/** Test directories that belong to the repository itself rather than to a module. */
+const UNOWNED_TEST_DIRECTORIES = new Set(['scripts/tests']);
+
+/**
+ * A module that is in the tree but not in the manifest would silently drop out of
+ * the integration gate, so report its tests instead of ignoring them.
+ */
+export async function unregisteredTests({ root, manifest }) {
+  const owned = manifest.modules.map(module => module.path);
+  const found = [];
+  const walk = async (directory, depth) => {
+    let entries;
+    try { entries = await readdir(directory, { withFileTypes: true }); }
+    catch (error) { if (error.code === 'ENOENT') return; throw error; }
+    for (const entry of entries) {
+      if (!entry.isDirectory() || entry.isSymbolicLink()
+        || ['node_modules', '.git', '.runtime', '.venv', 'reports', '__pycache__', '.pytest_cache'].includes(entry.name)) continue;
+      const path = join(directory, entry.name);
+      const name = relative(root, path).split('\\').join('/');
+      if (owned.some(module => name === module || name.startsWith(`${module}/`))) continue;
+      if (['test', 'tests'].includes(entry.name)) {
+        if (!UNOWNED_TEST_DIRECTORIES.has(name) && (await testFiles(path)).length) found.push(name);
+        continue;
+      }
+      if (depth < 4) await walk(path, depth + 1);
+    }
+  };
+  await walk(root, 0);
+  return found.sort().map(name =>
+    `Tests live outside every registered module: ${name}. Add its module to integration-manifest.json.`);
+}
+
 /** A test has exactly one reporting owner, even when it exercises other modules. */
 export async function createSuitePlan({ root, manifest, nodeOnly = false, selection = null,
   nodeExecutable = process.execPath, pythonExecutable = process.env.CASPER_DB_PYTHON || 'python3',
@@ -22,7 +54,7 @@ export async function createSuitePlan({ root, manifest, nodeOnly = false, select
   const active = manifest.modules.filter(item => item.status === 'active');
   const byId = new Map(active.map(item => [item.id, item]));
   const discovered = new Map();
-  const problems = [];
+  const problems = [...await unregisteredTests({ root, manifest })];
   for (const module of active.filter(item => item.id !== 'casper-db')) {
     const directories = [resolve(root, module.path, 'test'), resolve(root, module.path, 'tests'),
       ...(module.id === 'report' ? [resolve(root, module.path, 'capture/tests')] : [])];

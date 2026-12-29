@@ -86,3 +86,36 @@ test('selecting report selects both languages and node-only intentionally exclud
   assert.deepEqual(nodePlan.problems, []);
   assert.deepEqual(nodePlan.suites.map(suite => suite.id), ['report']);
 });
+
+test('a module in the tree but not in the manifest fails discovery instead of dropping out', async t => {
+  const { root, manifest } = await fixture(t);
+  await mkdir(join(root, 'guardrail-sllm', 'test'), { recursive: true });
+  await writeFile(join(root, 'guardrail-sllm', 'test', 'verdict.test.js'), '');
+  const plan = await createSuitePlan({ root, manifest });
+  assert.deepEqual(plan.problems,
+    ['Tests live outside every registered module: guardrail-sllm/test. Add its module to integration-manifest.json.']);
+  manifest.modules.push({ id: 'guardrail-sllm', path: 'guardrail-sllm', status: 'active' });
+  const registered = await createSuitePlan({ root, manifest });
+  assert.deepEqual(registered.problems, []);
+  assert.deepEqual(registered.suites.find(suite => suite.id === 'guardrail-sllm').args.slice(2),
+    [join(root, 'guardrail-sllm/test/verdict.test.js')]);
+});
+
+test('the repository CI tools suite and a replaced module directory are not unregistered modules', async t => {
+  const { root, manifest } = await fixture(t);
+  await mkdir(join(root, 'scripts', 'tests'), { recursive: true });
+  await writeFile(join(root, 'scripts', 'tests', 'ci-plan.test.mjs'), '');
+  await mkdir(join(root, 'retired', 'tests'), { recursive: true });
+  await writeFile(join(root, 'retired', 'tests', 'old.test.mjs'), '');
+  manifest.modules.push({ id: 'retired', path: 'retired', status: 'replaced' });
+  const plan = await createSuitePlan({ root, manifest });
+  assert.deepEqual(plan.problems, []);
+  assert.deepEqual(plan.suites.map(suite => suite.id), ['dashboard', 'catalog', 'ci-tools', 'casper-db']);
+});
+
+test('an empty test directory outside the manifest is not a module', async t => {
+  const { root, manifest } = await fixture(t);
+  await mkdir(join(root, 'notes', 'tests'), { recursive: true });
+  const plan = await createSuitePlan({ root, manifest });
+  assert.deepEqual(plan.problems, []);
+});

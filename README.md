@@ -46,6 +46,8 @@ docker compose -f docker-compose.yml -f docker-compose.vul-web2.yml up --build -
 ```sh
 npm ci --prefix web-parser
 npm ci --prefix packages/report/capture
+npm ci --prefix packages/verifier
+npm ci --prefix vul-web2
 python3 -m venv .venv
 .venv/bin/python -m pip install -r casper-db/requirements-ci.lock
 .venv/bin/python -m pip install -r packages/report/requirements-ci.lock
@@ -53,6 +55,8 @@ python3 -m venv .venv
 (cd web-parser && npx playwright install chromium)
 CASPER_DB_PYTHON="$PWD/.venv/bin/python" npm run verify
 ```
+
+네 개의 `npm ci`는 `.github/workflows/ci.yml`이 설치하는 것과 같습니다. 하나라도 빠지면 `verify`가 `ERR_MODULE_NOT_FOUND`로 실패합니다. 이전 체크아웃의 `casper-db/data/cases.sqlite3`가 남아 있고 스키마가 현재 코드보다 낮으면 카탈로그를 읽는 suite가 마이그레이션 요구 오류로 실패합니다. 오류 메시지의 경로와 스키마 번호를 확인한 뒤 해당 DB를 마이그레이션하거나 옮기세요.
 
 `reports/ci/latest.json`에서 `completeSuite: true`, `status: "passed"`, 실패·skip 0건을 확인합니다. 모듈별 로그와 pytest XML도 `reports/ci/`에 남습니다. 준비 단계에서 중단되면 `completeSuite`는 `false`이며 실패 보고서가 남습니다. `--node-only`, `--modules`, `--skip-preflight`는 부분 점검용이므로 PR의 전체 검증을 대신하지 않습니다. CI는 실제 Chromium과 격리 실습 대상을 사용하지만 유료 모델 API를 호출하지 않습니다.
 
